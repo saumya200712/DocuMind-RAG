@@ -1,0 +1,16 @@
+LLM stands for Large Language Model. It is an AI model trained on huge amounts of text so that it can understand and 
+generate human-like language. Sarvam AI is a LLM. 
+An LLM learns patterns from large collections of text, code, documents and other data.
+Training data is the information used to teach an LLM.
+
+I. Sarvam-AI
+Main focus: Indian languages and reasoning
+Sarvam 30B was trained on approximately 16 trillion tokens.
+Data includes general web content, programming code, mathematics, specialized knowledge and multilingual content. It also uses 
+synthetically generated data.
+
+II. Meta LLaMA
+According to Meta's official LLaMA 3.1 model card:
+Trained on approximately 15 trillion tokens. Uses publicly available online data. Fine-tuning includes publicly available
+instruction datasets.
+The model's training data contains a broader collection of languages than these eight supported languages.
