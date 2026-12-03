@@ -1,0 +1,17 @@
+Model Name	             Dimensions	Similarity     	Embedding Type	Storage (GB)
+Word2Vec (Google News)	     300	     Cosine         	Word	            1.20
+GloVe (Common Crawl)	       300	     Cosine	          Word	            1.20
+fastText (Wiki News)	       300	     Cosine         	Word	            1.20
+all-MiniLM-L6-v2	           384	     Cosine	          Sentence	        1.54
+all-mpnet-base-v2	           768      	Cosine         	Sentence       	  3.07
+E5-small-v2	                 384	      Cosine           Text	            1.54
+E5-base-v2	                 768	      Cosine 	        Text	            3.07
+BGE-small-en-v1.5	           384	      Cosine	        Text	            1.54
+BGE-base-en-v1.5	           768	      Cosine         	Text	            3.07
+BGE-large-en-v1.5         	1024	      Cosine        	Text	            4.10
+
+When implementing our project, we'll need to select an embedding model that balances:
+- Retrieval accuracy
+- Processing speed
+- Storage requirements
+- Computational resources
