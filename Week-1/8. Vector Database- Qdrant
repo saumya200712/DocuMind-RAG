@@ -1,0 +1,104 @@
+Like we are build a chatbot that answers questions from that PDF.
+
+A normal database stores information like names, numbers and records. But in RAG, we also need to store numerical representations 
+of the meaning of text.
+These numerical representations are called vectors (embeddings).
+
+So we first run Qdrant, we use Docker.What is Docker doing?
+Docker lets us run Qdrant inside an isolated container without manually installing and configuring the entire database on Windows.
+
+Commands- 
+
+docker pull qdrant/qdrant //dowload image
+docker volume create qdrant_storage //make the storage
+docker run -d \    //start the container
+  --name qdrant \
+  -p 6333:6333 \
+  -p 6334:6334 \
+  -v qdrant_storage:/qdrant/storage \
+  qdrant/qdrant
+
+  Sett up the Python environment
+//create the project
+  mkdir task8-qdrant
+cd task8-qdrant
+
+//initialize poetry
+poetry init --name task8-qdrant --python ">=3.10" -n
+
+//install qdrant client (It is a Python library that allows us to Connect to Qdrant)
+poetry add qdrant-client
+
+//create a collection(place to store vector)
+from qdrant_client import QdrantClient, models
+client = QdrantClient(
+    url="http://localhost:6333"
+)
+client.create_collection(
+    collection_name="rag_demo",
+    vectors_config=models.VectorParams(
+        size=4,
+        distance=models.Distance.COSINE
+    )
+)
+
+//insert embedding to Qdrant(We need to insert information into our collection.)
+client.upsert(
+    collection_name="rag_demo",
+    points=[
+        models.PointStruct(
+            id=1,
+            vector=[0.1, 0.2, 0.3, 0.4],
+            payload={
+                "text": "Machine learning teaches computers to learn."
+            }
+        ),
+
+        models.PointStruct(
+            id=2,
+            vector=[0.2, 0.3, 0.4, 0.5],
+            payload={
+                "text": "Deep learning uses neural networks."
+            }
+        ),
+
+        models.PointStruct(
+            id=3,
+            vector=[0.9, 0.8, 0.7, 0.6],
+            payload={
+                "text": "Cooking requires ingredients and recipes."
+            }
+        )
+    ]
+)
+
+print("Embeddings inserted!")
+
+//Perform similarity search
+query_vector = [0.15, 0.25, 0.35, 0.45]
+
+results = client.query_points(
+    collection_name=collection_name,
+    query=query_vector,
+    limit=2,
+    with_payload=True
+)
+
+//Display results
+print("\nSearch Results:")
+
+for point in results.points:
+    print("ID:", point.id)
+    print("Text:", point.payload["text"])
+    print("Score:", point.score)
+    print("----------------")
+
+
+    Conculsion:-
+    How does Qdrant fit into our actual RAG project?
+We have a document, an embedding model, and an LLM. Qdrant connects the document-processing side to the retrieval side.
+What exactly is Qdrant's role?
+Think of Qdrant as the chatbot's searchable memory.
+
+
+    
