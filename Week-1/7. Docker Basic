@@ -1,0 +1,13 @@
+Docker is a platform that packages an application along with its dependencies and configuration into a portable unit.
+This unit can run consistently across different environments. Solves the problem "it run on my computer".
+
+1. Dockerfile-A text file containing instructions for building a Docker image.
+
+2. Docker Image-A packaged template containing the application, dependencies and required environment.
+
+3. Docker Container-A running instance of a Docker image.
+
+4. Docker Volume-Share data between your computer and a container.
+
+The sqeuence is 
+Docker file-->Docker Image-->Docker Container ----->RUNNING APPLICATION

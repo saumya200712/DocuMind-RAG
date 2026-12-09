@@ -1,0 +1,38 @@
+1. Keyword Search(matches word)
+Keyword search looks for the exact words or matching terms present in the query.
+
+For example:
+- Query: "machine learning"
+- Document: "Machine learning enables computers to learn from data."
+The system finds the document because the words match.
+
+2. Semantic Search(matches meaning)
+Semantic search focuses on the meaning and context of a query rather than just matching individual words.
+
+For example:
+- Query: "How does a machine learn?"
+- Document: "Computers improve their performance through experience."
+Semantic search can understand that these two sentences are conceptually related and retrieve the document.
+
+3. Embeddings
+An embedding is a numerical representation of text in the form of a vector. Embeddings are the bridge between PDF text and AI. 
+They allow our RAG system to find relevant information based on meaning.
+
+   Word Embeddings	                                       Text Embeddings
+Represent individual words	                        Represent larger pieces of text
+Usually one vector per word	                        Usually one vector per sentence, paragraph or chunk
+Older approaches include Word2Vec and GloVe	        Common in modern semantic search and RAG
+Context can be limited	                            Can capture broader contextual meaning
+
+
+How embeddings work in DocuMind-RAG
+1. Upload PDF
+2. Text Extraction- Extract text from the PDF.
+3. Chunking - Divide the extracted text into smaller pieces.
+
+4. Embedding Generation - Convert each chunk into a numerical vector.
+5. Vector Database - Store the vectors for efficient retrieval.
+6. User Query -Convert the user's question into an embedding too.
+
+7. Semantic Retrieval - Find the most relevant document chunks using vector similarity.
+8. LLM Response -   Give the retrieved information to the LLM to generate an answer.

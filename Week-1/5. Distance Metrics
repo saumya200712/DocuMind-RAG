@@ -1,0 +1,11 @@
+An embedding model converts text into numerical vectors.
+How does our chatbot know which chunk is most similar to the user's query?
+
+Distance metrics -> They calculate how similar or different two vectors are.
+
+Cosine Similarity--Cosine similarity measures the angle between two vectors, Instead of focusing on how large the vectors are, 
+it focuses on their direction.
+
+Euclidean Distance--Euclidean distance measures the straight-line distance between two points in vector space.
+
+Dot Product--The dot product measures how much two vectors align, while also depending on their magnitudes.

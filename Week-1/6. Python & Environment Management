@@ -1,0 +1,62 @@
+Miniconda is a lightweight installer that provides:
+- Python
+- Conda package manager
+- Environment management tools
+
+Poetry manages the dependencies and configuration of individual Python projects.
+
+So we installed the Miniconda and Poetry 
+Then in anaconda prompt, we installed the Install FastAPI, LangChain and Gradio
+
+IN vs code we have created 
+
+ai-internship-task6
+ pyproject.toml
+ poetry.lock
+ src
+tests
+ README.md
+
+ We craete a new file as main.py and run
+
+ from fastapi import FastAPI
+import gradio as gr
+import langchain
+
+print("FastAPI:", FastAPI)
+print("Gradio:", gr)
+print("LangChain:", langchain.__version__)
+
+print("AI Internship Task 6 is working!")
+
+OUTPUT-> AI Internship Task 6 is working!
+
+CONCULSION
+For building an AI application we needs:
+- Python to write the application.
+- LangChain to connect documents, LLMs and retrieval.
+- FastAPI to expose your application through APIs.
+- Gradio to create a user interface.
+But all these tools are external libraries. Python doesn't automatically contain them.
+That's why we used Miniconda and Poetry.
+
+here the flow is-
+
+1.User asks a question
+"Summarize my uploaded PDF"
+
+2.Gradio
+Frontend / User Interface
+Allows users to upload PDFs and enter questions.
+
+3.FastAPI
+Backend / API
+Receives requests and connects the frontend to backend functionality.
+
+4.LangChain
+LLM Application Logic
+Coordinates document retrieval, prompts and language-model calls.
+
+
+5.AI-generated response
+The answer is returned to the user.
