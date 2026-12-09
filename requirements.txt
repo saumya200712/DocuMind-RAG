@@ -1,0 +1,9 @@
+langchain
+langchain-core
+langchain-community
+langchain-qdrant
+qdrant-client
+langchain-huggingface
+sentence-transformers
+gradio
+python-dotenv

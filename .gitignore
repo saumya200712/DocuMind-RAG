@@ -1,0 +1,21 @@
+
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+
+# Qdrant local database
+qdrant_data/
+
+# IDE files
+.vscode/
+
+# System files
+.DS_Store
+Thumbs.db
