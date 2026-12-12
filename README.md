@@ -25,3 +25,29 @@ Implemented:
 - ingestion/text_splitter.py
 - app/pdf_upload.py
 
+## Document Ingestion Pipeline
+
+The Document Ingestion Pipeline allows users to upload PDF documents and convert their content into searchable vector embeddings.
+
+### Workflow
+
+1. **PDF Loading:** Reads uploaded PDF documents and extracts their text.
+2. **Text Chunking:** Splits extracted text into smaller chunks using Recursive Character Text Splitter.
+3. **Embedding Generation:** Converts text chunks into numerical vectors using `sentence-transformers/all-MiniLM-L6-v2`.
+4. **Vector Storage:** Stores embeddings and associated metadata in a local Qdrant vector database.
+5. **Semantic Retrieval:** Retrieves the most relevant document chunks based on a user's query.
+6. **Answer Generation:** Uses a Groq-powered language model to generate answers using retrieved document context.
+
+### Technologies Used
+
+- Python
+- LangChain
+- Gradio
+- HuggingFace Sentence Transformers
+- Qdrant
+- Groq
+- PyPDF
+
+### Current Progress
+
+PDF loading, text extraction, chunking, embedding generation, and Qdrant storage have been implemented. Retrieval and LLM-based answer generation are being integrated and tested.

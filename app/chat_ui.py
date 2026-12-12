@@ -1,48 +1,52 @@
 
 import gradio as gr
+from dotenv import load_dotenv
+from langchain_groq import ChatGroq
 
-from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_qdrant import QdrantVectorStore
-from qdrant_client import QdrantClient
+from ingestion.retriever import search_documents
 
-# STEP 1: Load our embedding model
-embedding_model = HuggingFaceEmbeddings(
-    model_name="sentence-transformers/all-MiniLM-L6-v2"
+# Load API key from .env
+load_dotenv()
+
+# Initialize Groq LLM
+llm = ChatGroq(
+    model="openai/gpt-oss-20b",
+    temperature=0,
+    reasoning_format="hidden"
 )
 
-# STEP 2: Connect to our existing Qdrant database
-client = QdrantClient(path="./qdrant_data")
-
-vector_database = QdrantVectorStore(
-    client=client,
-    collection_name="aiml_knowledge",
-    embedding=embedding_model
-)
-
-# STEP 3: Create the chatbot function
+# Generate an answer using retrieved PDF chunks
 def chat(message, history):
 
-    # Search for the three most relevant documents
-    results = vector_database.similarity_search_with_score(
-        message,
-        k=3
+    documents = search_documents(message, k=3)
+
+    if not documents:
+        return "I couldn't find relevant information in the uploaded documents."
+
+    context = "\n\n".join(
+        doc.page_content for doc in documents
     )
 
-    # Prepare the response
-    response = "Here is what I found in my knowledge base:\n\n"
+    system_prompt = """
+    You are DocuMind, an AI assistant.
+    Answer the user's question using ONLY the provided document context.
+    If the answer is not present in the context, clearly say so.
+    Give clear and easy-to-understand answers.
+    """
 
-    for i, (document, score) in enumerate(results, start=1):
-        response += f"**Result {i}**\n"
-        response += document.page_content + "\n\n"
+    response = llm.invoke([
+        ("system", system_prompt),
+        ("human", f"Document context:\n{context}\n\nQuestion: {message}")
+    ])
 
-    return response
+    return response.content
 
 
-# STEP 4: Create the Gradio chat interface
+# Gradio interface
 demo = gr.ChatInterface(
     fn=chat,
     title="DocuMind RAG Assistant",
-    description="Ask questions about Artificial Intelligence and Machine Learning.",
+    description="Ask questions about your uploaded PDF documents.",
     examples=[
         "What is Machine Learning?",
         "Explain Deep Learning.",
@@ -51,6 +55,5 @@ demo = gr.ChatInterface(
     ]
 )
 
-# STEP 5: Launch the application
 if __name__ == "__main__":
     demo.launch()

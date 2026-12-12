@@ -7,3 +7,6 @@ langchain-huggingface
 sentence-transformers
 gradio
 python-dotenv
+pypdf
+langchain-text-splitters
+langchain-groq

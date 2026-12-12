@@ -244,4 +244,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
->>>>>>> origin/main
+
+# Environment variables
+.env
+.env.*
+!.env.example
