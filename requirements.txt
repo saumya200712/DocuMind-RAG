@@ -1,12 +1,16 @@
+
 langchain
 langchain-core
 langchain-community
+langchain-classic
 langchain-qdrant
 qdrant-client
 langchain-huggingface
+langchain-groq
 sentence-transformers
 gradio
 python-dotenv
 pypdf
 langchain-text-splitters
-langchain-groq
+requests
+transformers

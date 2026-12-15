@@ -5,7 +5,7 @@ from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_qdrant import QdrantVectorStore
 
 
-# Use the same embedding model used during storage
+# Same embedding model used during storage
 embedding_model = HuggingFaceEmbeddings(
     model_name="sentence-transformers/all-MiniLM-L6-v2"
 )
@@ -13,24 +13,30 @@ embedding_model = HuggingFaceEmbeddings(
 # Qdrant configuration
 BASE_DIR = Path(__file__).resolve().parents[1]
 QDRANT_PATH = str(BASE_DIR / "qdrant_data")
-
 COLLECTION_NAME = "documind_pdf_chunks"
 
 
-def search_documents(query, k=3):
+def get_retriever(k=5):
 
-    # Connect to the existing Qdrant collection
+    # Connect to existing Qdrant collection
     vector_store = QdrantVectorStore.from_existing_collection(
         embedding=embedding_model,
         collection_name=COLLECTION_NAME,
         path=QDRANT_PATH
     )
 
-    # Retrieve the most relevant chunks
-    results = vector_store.similarity_search(
-        query,
-        k=k
+    # Convert vector store into a retriever
+    retriever = vector_store.as_retriever(
+        search_kwargs={"k": k}
     )
+
+    return retriever
+
+
+def search_documents(query, k=5):
+
+    retriever = get_retriever(k)
+    results = retriever.invoke(query)
 
     return results
 
@@ -41,8 +47,7 @@ if __name__ == "__main__":
 
     results = search_documents(query)
 
-    for i, result in enumerate(results):
-
-        print(f"\n--- Result {i + 1} ---")
+    for i, result in enumerate(results, start=1):
+        print(f"\n--- Result {i} ---")
         print(result.page_content)
         print("Metadata:", result.metadata)
