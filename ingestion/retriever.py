@@ -33,13 +33,24 @@ def get_retriever(k=5):
     return retriever
 
 
+
+from .reranker import rerank_documents
+
+
 def search_documents(query, k=5):
 
+    # Step 1: Retrieve candidate chunks from Qdrant
     retriever = get_retriever(k)
     results = retriever.invoke(query)
 
-    return results
+    # Step 2: Re-rank retrieved chunks
+    ranked_results = rerank_documents(
+        query=query,
+        documents=results,
+        top_n=k
+    )
 
+    return ranked_results
 
 if __name__ == "__main__":
 
@@ -48,6 +59,7 @@ if __name__ == "__main__":
     results = search_documents(query)
 
     for i, result in enumerate(results, start=1):
-        print(f"\n--- Result {i} ---")
+        print(f"\n--- Re-ranked Result {i} ---")
+        print("Score:", result.metadata["rerank_score"])
         print(result.page_content)
         print("Metadata:", result.metadata)

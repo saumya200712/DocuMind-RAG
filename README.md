@@ -1,135 +1,201 @@
 # DocuMind-RAG
-An AI-powered document assistant built using Retrieval-Augmented Generation (RAG). Upload PDFs, ask questions in natural language, and receive context-aware answers grounded in your documents using LangChain, OpenAI, embeddings, and Qdrant vector database.
 
+An AI-powered document assistant built using Retrieval-Augmented Generation (RAG). Upload PDFs, ask questions in natural language, and receive context-aware answers grounded in your documents.
 
-## Week 2 – Task 2: Document Ingestion Pipeline
+---
 
-### Day 1: PDF Processing
+# Week 1 – Foundations & Environment Setup
 
-Implemented:
+**Goal:** Understand the fundamentals of AI, embeddings, semantic search, vector databases, and prepare the development environment.
+
+## 1. AI and LLM Fundamentals
+
+- Explored real-world applications of AI in platforms such as YouTube, Instagram, and Flipkart.
+- Studied Large Language Models (LLMs) and their training data.
+- Researched open-source models such as Sarvam AI and Meta LLaMA.
+
+## 2. Understanding Search and Embeddings
+
+- Learned semantic search vs. keyword search.
+- Understood embeddings and their importance in RAG.
+- Studied word embeddings vs. text embeddings.
+- Explored popular embedding models and their characteristics.
+
+## 3. Distance Metrics
+
+Studied commonly used similarity and distance metrics:
+
+- Cosine Similarity
+- Euclidean Distance
+- Dot Product
+
+## 4. Python and Environment Management
+
+- Revised Python fundamentals, including functions, imports, and classes.
+- Installed Miniconda and Poetry.
+- Explored dependency and environment management.
+- Practiced setting up Python projects with FastAPI, LangChain, and Gradio.
+
+## 5. Docker and Vector Databases
+
+- Studied Docker images, containers, and volume mounting.
+- Explored FastAPI application setup.
+- Learned Qdrant vector database fundamentals.
+- Studied embedding insertion and vector similarity search.
+
+---
+
+# Week 2 – Building the Core RAG Application
+
+**Goal:** Develop the core document ingestion, retrieval, and question-answering pipeline.
+
+## Task 1: LangChain Basics and Semantic Search
+
+- Learned LangChain prompts, chains, and LLM integration.
+- Explored embedding generation and vector storage.
+- Studied semantic retrieval using Qdrant.
+- Worked on integrating Gradio for the chatbot interface.
+
+## Task 2: Document Ingestion Pipeline
+
+Implemented a PDF ingestion pipeline that converts uploaded documents into searchable vector embeddings.
+
+### Features Implemented
+
 - PDF upload interface using Gradio.
 - PDF text extraction using LangChain PyPDFLoader.
 - Text splitting using RecursiveCharacterTextSplitter.
-- Chunk size: 500 characters.
-- Chunk overlap: 50 characters.
 - Metadata preservation for document chunks.
+- Embedding generation using `sentence-transformers/all-MiniLM-L6-v2`.
+- Vector storage using a local Qdrant database.
+
+### Chunking Configuration
+
+| Parameter | Value |
+|---|---:|
+| Chunk Size | 500 characters |
+| Chunk Overlap | 50 characters |
 
 ### Testing Results
+
 - Successfully uploaded a 9-page PDF.
 - Extracted document text.
 - Generated 29 text chunks.
 - Displayed extracted chunks through Gradio.
 
 ### Files Created
-- ingestion/pdf_loader.py
-- ingestion/text_splitter.py
-- app/pdf_upload.py
 
-## Document Ingestion Pipeline
+- `ingestion/pdf_loader.py`
+- `ingestion/text_splitter.py`
+- `app/pdf_upload.py`
 
-The Document Ingestion Pipeline allows users to upload PDF documents and convert their content into searchable vector embeddings.
+## Task 3: Retrieval-Augmented Generation (RAG)
 
-### Workflow
+Implemented the core retrieval workflow.
 
-1. **PDF Loading:** Reads uploaded PDF documents and extracts their text.
-2. **Text Chunking:** Splits extracted text into smaller chunks using Recursive Character Text Splitter.
-3. **Embedding Generation:** Converts text chunks into numerical vectors using `sentence-transformers/all-MiniLM-L6-v2`.
-4. **Vector Storage:** Stores embeddings and associated metadata in a local Qdrant vector database.
-5. **Semantic Retrieval:** Retrieves the most relevant document chunks based on a user's query.
-6. **Answer Generation:** Uses a Groq-powered language model to generate answers using retrieved document context.
-
-### Technologies Used
-
-- Python
-- LangChain
-- Gradio
-- HuggingFace Sentence Transformers
-- Qdrant
-- Groq
-- PyPDF
-
-### Current Progress
-
-PDF loading, text extraction, chunking, embedding generation, and Qdrant storage have been implemented. Retrieval and LLM-based answer generation are being integrated and tested.
-
-## Task 3: Retrieval-Augmented Generation and Late Chunking
-
-### 1. Retrieval-Augmented Generation (RAG)
-
-RAG combines information retrieval with Large Language Models (LLMs).
-
-Instead of relying only on the LLM's internal knowledge, the system retrieves relevant information from an external knowledge base and uses it as context to generate answers.
-
-**Workflow:**
+### RAG Workflow
 
 1. User submits a question.
-2. The retriever searches Qdrant for relevant document chunks.
-3. The top 5 chunks are retrieved.
-4. Retrieved context and the user's question are passed to the LLM.
-5. The LLM generates a context-aware answer.
+2. Qdrant searches for relevant document chunks.
+3. The retriever fetches the top 5 results.
+4. Retrieved context and the user query are passed to the LLM.
+5. Groq generates a context-aware response.
 
-**Key Components:**
-- Qdrant: Vector database for storing and retrieving embeddings.
-- Retriever: Finds relevant document chunks.
-- RetrievalQA: Connects retrieval with question answering.
-- Groq: Provides LLM inference and answer generation.
+### Key Components
 
-### 2. Naive Chunking
+- **Qdrant:** Vector database for storing and retrieving embeddings.
+- **LangChain:** Connects the retrieval and LLM components.
+- **Retriever:** Finds relevant document chunks.
+- **Groq:** Provides LLM inference and answer generation.
+- **Gradio:** Provides the chatbot interface.
 
-Naive chunking divides a document into smaller pieces before generating embeddings.
+## Task 4: Naive Chunking vs. Late Chunking
 
-**Limitations:**
-- Important context can be separated across chunks.
-- Sentences or paragraphs may be split in the middle.
-- Retrieval may return incomplete information.
-- The LLM may generate confusing or incomplete answers.
+Studied how different chunking strategies affect contextual retrieval.
 
-### 3. Late Chunking
+### Naive Chunking
 
-Late Chunking is an embedding technique that preserves broader context when creating embeddings for smaller text chunks.
+- Splits documents into smaller chunks before embedding.
+- Can separate related information across chunk boundaries.
+- May result in incomplete contextual retrieval.
 
-Instead of embedding every small chunk independently, the embedding model first processes a larger text context and produces contextual token embeddings. These token embeddings are then pooled to create embeddings for smaller chunks.
+### Late Chunking
+
+Explored contextual token embeddings using Jina AI embeddings.
 
 **Curriculum Configuration:**
 
 | Parameter | Value |
 |---|---:|
-| Larger context | 6,000 tokens |
-| Smaller chunks | 1,000 tokens |
-| Chunk overlap | 100 tokens |
-| Embedding approach | Contextual token embeddings |
+| Larger Context | 6,000 tokens |
+| Smaller Chunks | 1,000 tokens |
+| Chunk Overlap | 100 tokens |
 
-**Workflow:**
+### Implementation Files
 
-1. Process larger text contexts using a suitable token-level embedding model.
-2. Generate contextual token embeddings.
-3. Divide the contextualized text into smaller chunks.
-4. Pool token embeddings belonging to each smaller chunk.
-5. Store smaller chunks, embeddings and metadata separately in Qdrant.
-
-### 4. Naive Chunking vs Late Chunking
-
-| Feature | Naive Chunking | Late Chunking |
-|---|---|---|
-| Splitting | Before embedding | After contextual encoding |
-| Embeddings | Independent chunk embeddings | Contextual chunk embeddings |
-| Context preservation | Limited across boundaries | Better surrounding context |
-| Complexity | Lower | Higher |
-| Retrieval | Can lose context | Can improve context-dependent retrieval |
-
-### 5. Performance Comparison
-
-The curriculum proposes comparing both approaches using the same questions:
-
-- Naive splitting: 100-character chunks.
-- Late chunking: 6,000-token context, re-chunked into 1,000-token chunks with 100-token overlap.
-
-The expected observation is that late chunking can provide more complete, context-rich answers when information is spread across multiple parts of a document.
+- `ingestion/naive_chunking.py`
+- `ingestion/late_chunking.py`
+- `ingestion/late_retriever.py`
+- `ingestion/compare_chunking.py`
 
 ### Key Learning
 
-Late Chunking improves the contextual information represented in chunk embeddings. This can improve semantic retrieval in RAG systems, although answer quality also depends on retrieval, prompting and the LLM.
+Late chunking uses broader document context during embedding generation, helping preserve semantic relationships across smaller chunks.
+
+**Implementation Status:** Naive and late chunking workflows have been developed. Comparative performance evaluation remains to be validated.
+
+---
+
+# Week 3 – Making it Smarter & Production-Ready
+
+**Goal:** Improve retrieval accuracy, introduce safety mechanisms, and prepare the application for deployment.
+
+## Task 1: Re-ranking with Cross-Encoders
+
+Introduced a Cross-Encoder-based re-ranking mechanism to improve the relevance of retrieved document chunks.
+
+### 1. Bi-Encoder vs. Cross-Encoder
+
+**Bi-Encoder:**
+- Encodes queries and documents separately.
+- Enables fast similarity-based retrieval.
+- Used during initial Qdrant retrieval.
+
+**Cross-Encoder:**
+- Processes the query and document together.
+- Calculates a relevance score for each query-document pair.
+- Helps identify the most relevant retrieved chunks.
+
+### 2. Re-ranking Workflow
+
+1. User submits a query.
+2. Qdrant retrieves the top-k candidate chunks.
+3. The query and retrieved chunks are passed through a Cross-Encoder.
+4. The model generates relevance scores.
+5. Retrieved chunks are sorted by relevance score.
+6. Re-ranked chunks are returned for the answer-generation stage.
+
+### 3. Model Used
+
+`cross-encoder/ms-marco-MiniLM-L-6-v2`
+
+### 4. Implementation
+
+- Created `ingestion/reranker.py`.
+- Implemented Cross-Encoder model loading.
+- Implemented query-document pair generation.
+- Implemented relevance scoring using `model.predict()`.
+- Added sorting based on relevance scores.
+- Integrated re-ranking into `ingestion/retriever.py`.
+- Prepared retrieval testing to display re-ranked chunks and their relevance scores.
 
 ### Implementation Status
 
-The RAG and Late Chunking concepts have been studied. The complete Late Chunking implementation and performance comparison remain to be validated.
+The initial Cross-Encoder re-ranking implementation has been added and integrated with the existing Qdrant retrieval pipeline.
+
+The core RAG application and existing retrieval workflow are in place. Testing and before-and-after retrieval evaluation are the remaining steps for validating the re-ranking improvement.
+### Key Learning
+
+Qdrant provides fast initial retrieval, while Cross-Encoder re-ranking evaluates the relationship between the complete query and retrieved text to prioritize more relevant chunks.
+
+**Implementation Status:** Initial Cross-Encoder implementation added. Execution validation and before/after retrieval comparison are pending.
