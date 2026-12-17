@@ -199,3 +199,27 @@ The core RAG application and existing retrieval workflow are in place. Testing a
 Qdrant provides fast initial retrieval, while Cross-Encoder re-ranking evaluates the relationship between the complete query and retrieved text to prioritize more relevant chunks.
 
 **Implementation Status:** Initial Cross-Encoder implementation added. Execution validation and before/after retrieval comparison are pending.
+
+### Task 2 – Guardrails
+
+1. Studied LLM hallucinations and the importance of grounding generated answers in retrieved document context.
+
+2. Implemented input validation to reject empty queries.
+
+3. Added a maximum query length of 1000 characters.
+
+4. Added basic filtering for specified inappropriate terms.
+
+5. Introduced a configurable minimum Cross-Encoder relevance threshold.
+
+6. Implemented structured LLM output using Pydantic.
+
+7. Added evidence validation to check whether the returned supporting excerpt exists in the retrieved document context.
+
+8. Added a fallback response for unsupported questions:
+
+"Sorry, I couldn't find this information in the uploaded document." 
+
+9. Tested supported and unsupported queries to check the application's response behavior.
+
+10. Explored LangChain structured output and Guardrails AI as approaches to stronger LLM validation.
